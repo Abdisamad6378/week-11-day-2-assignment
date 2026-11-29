@@ -1,0 +1,41 @@
+name: CI
+
+# Runs on every push to any branch.
+on:
+  push:
+
+jobs:
+  lint-and-test:
+    name: Lint and Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linter
+        run: npm run lint
+
+      # Any failing test makes vitest exit with code 1, which fails the job.
+      # --coverage is passed through to vitest so there is a report to upload.
+      - name: Run tests
+        run: npm test -- --coverage
+        env:
+          NODE_ENV: test
+
+      # always() uploads the report even when the tests fail, for debugging.
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: coverage/
+          retention-days: 7
