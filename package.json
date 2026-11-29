@@ -1,0 +1,35 @@
+{
+  "name": "week-11-day-2-assignment",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "github-actions",
+    "ci",
+    "express"
+  ],
+  "author": "Abdisamad6378",
+  "license": "MIT",
+  "description": "Express API with a Vitest + supertest test suite that runs in GitHub Actions and gates pull requests",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "supertest": "^7.3.2",
+    "vitest": "^4.1.12"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  }
+}
