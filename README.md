@@ -104,6 +104,8 @@ If ESLint or any test fails, that command exits with a non-zero code, the step f
 
 PR #1 fails because the `formatAmount` tests still expect `'KES 1000.00'`. That's the point: the tests catch the bug before it gets merged into `main`.
 
+After CI flagged it, I pushed a fix to the same branch that restores the two decimal places, and PR #1 went green. The red run stays in the PR's history and in the Actions tab, which is the normal flow: CI catches the bug, you fix it on the branch, CI confirms the fix.
+
 ## Author
 
 Abdisamad ([@Abdisamad6378](https://github.com/Abdisamad6378))
