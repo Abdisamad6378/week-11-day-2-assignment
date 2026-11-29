@@ -99,10 +99,10 @@ If ESLint or any test fails, that command exits with a non-zero code, the step f
 
 | PR | Branch | Change | CI result |
 |----|--------|--------|-----------|
-| #1 | `feature/add-helper` | Adds `capitalize(str)` to the helpers, with a test | Passes |
-| #2 | `feature/broken-test` | Changes `formatAmount` to drop the decimals, without updating the tests | Fails |
+| #1 | `feature/broken-test` | Changes `formatAmount` to drop the decimals, without updating the tests | Fails |
+| #2 | `feature/add-helper` | Adds `capitalize(str)` to the helpers, with a test | Passes |
 
-PR #2 fails because the `formatAmount` tests still expect `'KES 1000.00'`. That's the point: the tests catch the bug before it gets merged into `main`.
+PR #1 fails because the `formatAmount` tests still expect `'KES 1000.00'`. That's the point: the tests catch the bug before it gets merged into `main`.
 
 ## Author
 
