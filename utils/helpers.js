@@ -30,3 +30,12 @@ export function generateRef(prefix = 'REF') {
   const id = randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase();
   return `${prefix}-${id}`;
 }
+
+/**
+ * Capitalizes the first letter of a string: 'nairobi' -> 'Nairobi'.
+ * Returns an empty string for empty or non-string input.
+ */
+export function capitalize(str) {
+  if (typeof str !== 'string' || str.length === 0) return '';
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
