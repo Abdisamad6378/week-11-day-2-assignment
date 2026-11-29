@@ -11,7 +11,7 @@ export function formatAmount(amount) {
   if (amount < 0) {
     throw new RangeError('Amount cannot be negative');
   }
-  return `KES ${amount.toFixed(2)}`;
+  return `KES ${Math.round(amount)}`;
 }
 
 /**
