@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatAmount, generateRef } from '../../utils/helpers.js';
+import { formatAmount, generateRef, capitalize } from '../../utils/helpers.js';
 
 describe('formatAmount', () => {
   it('should format a whole number with two decimal places', () => {
@@ -23,5 +23,13 @@ describe('generateRef', () => {
 
     expect(new Set(refs).size).toBe(1000);
     refs.forEach((ref) => expect(ref).toMatch(/^REF-[0-9A-F]{12}$/));
+  });
+});
+
+describe('capitalize', () => {
+  it('should capitalize the first letter and leave the rest unchanged', () => {
+    expect(capitalize('nairobi')).toBe('Nairobi');
+    expect(capitalize('mPesa')).toBe('MPesa');
+    expect(capitalize('')).toBe('');
   });
 });
